@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import MacWindow from '../components/MacWindow';
@@ -76,6 +77,7 @@ const SKILL_GROUPS_ZH = [
 ];
 
 export default function Detail() {
+  const location = useLocation();
   const { lang } = useLanguage();
   const sectionsRef = useRef<(HTMLDivElement | null)[]>([]);
   const [activeCard, setActiveCard] = useState<string | null>(null);
@@ -191,7 +193,7 @@ export default function Detail() {
         scrollTrigger: { trigger: section!, start: 'top 88%', toggleActions: 'play none none none' },
       });
     });
-    const hash = window.location.hash;
+    const hash = location.hash;
     if (hash) {
       // Wait for window entrance animation (0.8s) + buffer
       setTimeout(() => {
