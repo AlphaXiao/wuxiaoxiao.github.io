@@ -209,6 +209,15 @@ export default function Detail() {
 
   const setRef = (index: number) => (el: HTMLDivElement | null) => { sectionsRef.current[index] = el; };
 
+  const scrollToContact = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const el = document.getElementById('contact');
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#f5efe6] pt-20 pb-24">
       <div className="max-w-[960px] mx-auto px-4 md:px-6 space-y-8">
@@ -235,6 +244,10 @@ export default function Detail() {
                     <span key={tag} className="px-2 py-0.5 bg-gray-100 rounded-full text-[11px] text-gray-500 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200 border border-transparent transition-all duration-300 cursor-default">{tag}</span>
                   ))}
                 </div>
+                <button onClick={scrollToContact} className="inline-flex items-center gap-1.5 text-[11px] text-blue-600 hover:text-blue-800 hover:underline transition-colors group/link cursor-pointer bg-transparent border-0 p-0">
+                  <Mail className="w-3 h-3 transition-transform duration-300 group-hover/link:scale-110" />
+                  {isEn ? 'Get in Touch' : '联系我'}
+                </button>
               </div>
             </div>
           </MacWindow>
@@ -251,9 +264,9 @@ export default function Detail() {
                 </div>
                 <p className="text-[13px] text-gray-600 leading-relaxed">
                   {isEn ? (
-                    <>I am a Master student at <strong>KU Leuven</strong>, specializing in <strong>cybersecurity</strong> and <strong>LLM-orchestrated blue team defense</strong>. I got my B.Sc. at University of Malaya (GPA 3.64/4.0, Dean&apos;s List ×3). I have hands-on experience in incident response, vulnerability management, and penetration testing. I am the first author of ThreatSage (ICASSP, CCF-B) and won 1st Place at Huawei ICT Competition 2023-2024 Global Finals. <span className="text-amber-600 font-medium">🎓 Currently seeking PhD positions in Cybersecurity — feel free to reach out!</span></>
+                    <>I am a Master student at <strong>KU Leuven</strong>, specializing in <strong>cybersecurity</strong> and <strong>LLM-orchestrated blue team defense</strong>. I got my B.Sc. at University of Malaya (GPA 3.64/4.0, Dean&apos;s List ×3). I have hands-on experience in incident response, vulnerability management, and penetration testing. I am the first author of ThreatSage (ICASSP, CCF-B) and won 1st Place at Huawei ICT Competition 2023-2024 Global Finals. <span className="text-amber-600 font-medium">🎓 Currently seeking PhD positions in Cybersecurity — <button onClick={scrollToContact} className="underline hover:text-blue-700 transition-colors cursor-pointer bg-transparent border-0 p-0">feel free to reach out!</button></span></>
                   ) : (
-                    <>我是<strong>鲁汶大学</strong>的计算机科学硕士研究生，专攻<strong>网络安全</strong>与<strong>大语言模型蓝队防御</strong>。本科毕业于马来亚大学（GPA 3.64/4.0，连续三年院长荣誉榜）。我有丰富的应急响应、漏洞管理和渗透测试实战经验。我是 ThreatSage 论文的第一作者（ICASSP, CCF-B），并获得华为 ICT 大赛 2023-2024 世界赛第一名。<span className="text-amber-600 font-medium">🎓 正在寻找网络安全方向的 PhD 岗位，欢迎随时联系！</span></>
+                    <>我是<strong>鲁汶大学</strong>的计算机科学硕士研究生，专攻<strong>网络安全</strong>与<strong>大语言模型蓝队防御</strong>。本科毕业于马来亚大学（GPA 3.64/4.0，连续三年院长荣誉榜）。我有丰富的应急响应、漏洞管理和渗透测试实战经验。我是 ThreatSage 论文的第一作者（ICASSP, CCF-B），并获得华为 ICT 大赛 2023-2024 世界赛第一名。<span className="text-amber-600 font-medium">🎓 正在寻找网络安全方向的 PhD 岗位，<button onClick={scrollToContact} className="underline hover:text-blue-700 transition-colors cursor-pointer bg-transparent border-0 p-0">欢迎随时联系！</button></span></>
                   )}
                 </p>
               </MacWindow>

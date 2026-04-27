@@ -238,7 +238,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
       {/* Press Enter Hint */}
       <div ref={enterHintRef} className="mt-8 flex flex-col items-center gap-2 opacity-0">
         <span className="font-mono text-[10px] tracking-[0.3em] uppercase" style={{ color: '#9ca3af' }}>
-          Press Enter to Launch
+          Click to Continue
         </span>
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="animate-bounce" style={{ color: '#9ca3af' }}>
           <path d="M2 4L6 8L10 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
